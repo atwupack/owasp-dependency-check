@@ -12,7 +12,9 @@ export function parseUrl(url: string) {
   return Maybe.encase(() => new URL(url));
 }
 
-function validateResponse(response: Response): Either<Error, Response> {
+function validateResponse(
+  response: undici.Response,
+): Either<Error, undici.Response> {
   if (!response.ok) {
     return Left(
       new Error(

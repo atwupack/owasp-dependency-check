@@ -27,7 +27,7 @@ void describe("util/net.ts", () => {
   void describe("fetchUrl", () => {
     void it("should return EitherAsync with response when fetch is successful", async () => {
       const undiciMock = sinon.mock(undici);
-      const response = { ok: true } as Response;
+      const response = new Response("OK", { status: 200, statusText: "OK" });
       undiciMock.expects("fetch").once().resolves(response);
       const url = "https://example.com";
       const init = {};
@@ -38,11 +38,10 @@ void describe("util/net.ts", () => {
 
     void it("should return EitherAsync with Error when fetch response is not ok", async () => {
       const undiciMock = sinon.mock(undici);
-      const response = {
-        ok: false,
+      const response = new Response(null, {
         status: 404,
         statusText: "Not Found",
-      } as Response;
+      });
       undiciMock.expects("fetch").once().resolves(response);
       const url = "https://example.com";
       const init = {};
