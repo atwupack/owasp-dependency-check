@@ -47,7 +47,7 @@
     "@commander-js/extra-typings": "^15.1.0",
     "ansis": "^4.5.0",
     "commander": "^15.1.0",
-    "cross-spawn": "^7.1.2",
+    "cross-spawn": "^8.0.0",
     "purify-ts": "^2.1.4",
     "undici": "^8.14.1",
     "yauzl": "^3.4.0",
